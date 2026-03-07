@@ -275,7 +275,7 @@ async def test_sync_vs_async_rollout():
 
 
 async def main():
-    print("🚀 Mini-AReaL Batch Rollout 测试")
+    print("🚀 areal-example Batch Rollout 测试")
     print("请确保已启动所有服务:")
     print("  1. python mock_engine.py    (端口 9000)")
     print("  2. python rollout_server.py (端口 8001)")

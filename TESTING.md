@@ -1,6 +1,6 @@
-# Mini-AReaL 测试指南
+# areal-example 测试指南
 
-本文档介绍如何在本地运行 Mini-AReaL 的完整测试流程。
+本文档介绍如何在本地运行 areal-example 的完整测试流程。
 
 ## 📋 前置条件
 
@@ -11,7 +11,10 @@
 ## 🚀 快速开始（一键测试）
 
 ```bash
-# 1. 启动所有服务（3 个 engine + rollout + gateway）
+# 1. 进入目录
+cd areal-example
+
+# 2. 启动所有服务（3 个 engine + rollout + gateway）
 ./start.sh
 
 # 2. 运行全部测试
@@ -35,7 +38,7 @@ python test_multi_engine.py
 
 **预期输出：**
 ```
-🚀 Mini-AReaL 一键启动
+🚀 areal-example 一键启动
 ========================
 
 🔧 启动 3 个 Mock Engine...
@@ -75,7 +78,7 @@ python test_request.py
 
 **预期输出：**
 ```
-🚀 Mini-AReaL 测试脚本
+🚀 areal-example 测试脚本
 
 ============================================================
 测试 1: 直接使用 ArealOpenAI Client

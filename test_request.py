@@ -127,7 +127,7 @@ async def test_multiple_requests():
 
 
 async def main():
-    print("🚀 Mini-AReaL 测试脚本")
+    print("🚀 areal-example 测试脚本")
     print("请确保已启动所有服务:")
     print("  1. python mock_engine.py    (端口 9000)")
     print("  2. python rollout_server.py (端口 8001)")

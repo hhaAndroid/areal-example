@@ -1,5 +1,5 @@
 #!/bin/bash
-# 一键启动完整的 Mini-AReaL 服务栈
+# 一键启动完整的 areal-example 服务栈
 # 包括：N 个 Mock Engine + Rollout Server + Gateway
 
 set -e  # 出错时退出
@@ -10,7 +10,7 @@ BASE_PORT=${BASE_PORT:-9000}           # Engine 起始端口
 ROLLOUT_PORT=${ROLLOUT_PORT:-8001}     # Rollout Server 端口
 GATEWAY_PORT=${GATEWAY_PORT:-8000}     # Gateway 端口
 
-echo "🚀 Mini-AReaL 一键启动"
+echo "🚀 areal-example 一键启动"
 echo "========================"
 echo ""
 echo "配置:"
@@ -120,7 +120,7 @@ echo "$NUM_ENGINES" > .num_engines
 
 echo ""
 echo "========================================"
-echo "🎉 所有服务已启动!"
+echo "🎉 areal-example 服务已启动!"
 echo "========================================"
 echo ""
 echo "服务地址:"

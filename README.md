@@ -1,4 +1,4 @@
-# Mini-AReaL
+# areal-example
 
 一个简化版的 AReaL 推理流程实现，用于学习和验证推理链路。
 
@@ -149,7 +149,7 @@ $ python test_multi_engine.py
 
 ## 与 AReaL 的差异
 
-| 特性 | Mini-AReaL | 真实 AReaL |
+| 特性 | areal-example | 真实 AReaL |
 |------|-----------|-----------|
 | 推理引擎 | Mock（随机返回） | 真实 SGLang/vLLM |
 | Engine 数量 | 支持 N 个（进程隔离） | 支持 N 个（分布式） |
@@ -170,7 +170,7 @@ $ python test_multi_engine.py
 ## 文件结构
 
 ```
-mini-areal/
+areal-example/
 ├── mock_engine.py          # Mock 推理引擎（支持多实例）
 ├── start_engines.py        # 启动多个 engine 的脚本
 ├── client.py               # ArealOpenAI + RemoteInfEngine（支持多 Engine）

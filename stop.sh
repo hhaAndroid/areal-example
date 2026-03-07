@@ -1,8 +1,8 @@
 #!/bin/bash
-# 一键停止所有 Mini-AReaL 服务
+# 一键停止所有 areal-example 服务
 
 if [ -f .pids ]; then
-    echo "🛑 停止 Mini-AReaL 服务..."
+    echo "🛑 停止 areal-example 服务..."
     
     # 读取所有 PID
     pids=$(cat .pids)
