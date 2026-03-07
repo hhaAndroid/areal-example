@@ -20,7 +20,7 @@ async def test_direct_client():
     from client import ArealOpenAI, RemoteInfEngine
     
     # 创建客户端
-    engine = RemoteInfEngine(base_url="http://localhost:9000")
+    engine = RemoteInfEngine(base_urls=["http://localhost:9000"])
     client = ArealOpenAI(engine=engine)
     
     # 发送请求
@@ -107,7 +107,7 @@ async def test_multiple_requests():
     
     from client import ArealOpenAI, RemoteInfEngine
     
-    engine = RemoteInfEngine(base_url="http://localhost:9000")
+    engine = RemoteInfEngine(base_urls=["http://localhost:9000"])
     
     async def single_request(idx: int):
         client = ArealOpenAI(engine=engine)
