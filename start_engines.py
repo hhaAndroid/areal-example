@@ -103,7 +103,8 @@ if __name__ == "__main__":
         health_check(processes)
     
     print("\n💡 To use these engines in gateway/client:")
-    print(f"   export ENGINE_URLS=\"{','.join([f'http://localhost:{p[chr(39)]port[chr(39)]}' for p in processes])}\"")
+    urls = ','.join([f"http://localhost:{p['port']}" for p in processes])
+    print(f'   export ENGINE_URLS="{urls}"')
     print("\nPress Ctrl+C to stop all engines")
     
     try:
