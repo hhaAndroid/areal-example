@@ -7,6 +7,7 @@ import aiohttp
 import asyncio
 from dataclasses import dataclass
 import random
+import os
 
 @dataclass
 class ModelRequest:
@@ -33,9 +34,16 @@ class RemoteInfEngine:
         """
         支持单个地址或地址列表
         base_urls: ["http://localhost:9000"] 或 ["http://localhost:9000", "http://localhost:9001", ...]
+        
+        也可以从环境变量 ENGINE_URLS 读取，格式: "http://localhost:9000,http://localhost:9001"
         """
         if base_urls is None:
-            base_urls = ["http://localhost:9000"]
+            # 尝试从环境变量读取
+            env_urls = os.getenv("ENGINE_URLS")
+            if env_urls:
+                base_urls = env_urls.split(",")
+            else:
+                base_urls = ["http://localhost:9000"]
         elif isinstance(base_urls, str):
             base_urls = [base_urls]
         
