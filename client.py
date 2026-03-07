@@ -27,12 +27,21 @@ class ModelResponse:
 class RemoteInfEngine:
     """
     模仿 AReaL 的 RemoteInfEngine
-    负责连接 Mock 推理引擎，屏蔽底层差异
+    负责连接 Mock 推理引擎，支持多 Engine 负载均衡
     """
-    def __init__(self, base_url: str = "http://localhost:9000"):
-        self.base_url = base_url
-        self.addresses = [base_url]
+    def __init__(self, base_urls: list = None):
+        """
+        支持单个地址或地址列表
+        base_urls: ["http://localhost:9000"] 或 ["http://localhost:9000", "http://localhost:9001", ...]
+        """
+        if base_urls is None:
+            base_urls = ["http://localhost:9000"]
+        elif isinstance(base_urls, str):
+            base_urls = [base_urls]
+        
+        self.addresses = base_urls
         self.server_idx = 0
+        print(f"🔗 RemoteInfEngine initialized with {len(self.addresses)} engines: {self.addresses}")
     
     def choose_server(self) -> str:
         """轮询选择服务器"""
@@ -151,8 +160,18 @@ class ArealOpenAI:
     模仿 AReaL 的 ArealOpenAI 客户端
     提供 OpenAI 兼容接口，内部使用 RemoteInfEngine
     """
-    def __init__(self, engine: RemoteInfEngine = None):
-        self.engine = engine or RemoteInfEngine()
+    def __init__(self, engine: RemoteInfEngine = None, base_urls: list = None):
+        """
+        支持直接传入 engine 或传入 base_urls 列表
+        base_urls: ["http://localhost:9000", "http://localhost:9001", ...]
+        """
+        if engine is not None:
+            self.engine = engine
+        elif base_urls is not None:
+            self.engine = RemoteInfEngine(base_urls)
+        else:
+            self.engine = RemoteInfEngine()
+        
         self.tokenizer = SimpleTokenizer()
         self.cache = InteractionCache()
         self._counter = 0
